@@ -1,1 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152e">
 
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="AIMOTION Studio HQ develops modern, mobile-friendly business applications, management systems, and custom digital solutions for businesses and organizations.">
+
+  <title>Business Apps | AIMOTION Studio HQ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #07152e;
+      --navy-light: #0d2142;
+      --card: #102746;
+      --cyan: #00d9ff;
+      --cyan-light: #75edff;
+      --white: #ffffff;
+      --muted: #a9b9ce;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    /* Navigation */
+
+    header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 21, 46, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* Buttons */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--cyan-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      color: var(--cyan);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 217, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 105px 0 90px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.15), transparent 60%),
+        var(--navy);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      background: rgba(0, 217, 255, 0.07);
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 0 auto 22px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Section headings */
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 span {
+      color: var(--cyan);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* Applications */
+
+    .apps-section {
+      padding: 90px 0;
+      background: var(--navy-light);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      transition: 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 310px;
+    }
+
+    .app-card:hover {
+      border-color: rgba(0, 217, 255, 0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(0, 217, 255, 0.1);
+      color: var(--cyan);
+      font-size: 27px;
+      margin-bottom: 22px;
+    }
+
+    .app-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .app-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .app-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .app-features li {
+      color: #c3d1e2;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .app-features li::before {
+      content: "✓";
+      color: var(--cyan);
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .status {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 11px;
+      border-radius: 20px;
+      color: var(--cyan);
+      background: rgba(0, 217, 255, 0.08);
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: auto;
+      margin-bottom: 18px;
+    }
+
+    .app-card .btn {
+      align-self: flex-start;
+    }
+
+    /* Approach */
+
+    .approach-section {
+      padding: 90px 0;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .approach-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .approach-number {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .approach-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .approach-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      padding: 80px 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(0, 217, 255, 0.12), transparent 65%),
+        var(--navy-light);
+    }
+
+    .contact-section h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 15px;
+    }
+
+    .contact-section h2 span {
+      color: var(--cyan);
+    }
+
+    .contact-section p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      background: #050f21;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-brand {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      color: var(--cyan);
+    }
+
+    .footer-info {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer-info a {
+      color: var(--cyan);
+    }
+
+    .copyright {
+      color: #74849a;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 760px) {
+      nav {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .nav-links .nav-contact {
+        display: none;
+      }
+
+      .hero {
+        padding: 80px 0 70px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .apps-section,
+      .approach-section {
+        padding: 70px 0;
+      }
+
+      .app-card {
+        min-height: auto;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .app-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          AIMOTION <span>Studio HQ</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#apps">Applications</a>
+          <a href="#approach">Our Approach</a>
+          <a href="#contact" class="nav-contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+
+        <div class="eyebrow">
+          AIMOTION Studio HQ · Business Applications
+        </div>
+
+        <h1>
+          Smarter Business Operations.
+          <span>Built Around You.</span>
+        </h1>
+
+        <p>
+          We create modern, mobile-friendly business applications and
+          management systems designed to simplify everyday operations,
+          improve organization, and help businesses work smarter.
+        </p>
+
+        <div class="hero-buttons">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/8801773079065"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Discuss Your Project →
+          </a>
+
+          <a class="btn btn-outline" href="#apps">
+            Explore Applications
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Application Showcase -->
+    <section class="apps-section" id="apps">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Application Showcase</div>
+
+          <h2>
+            Digital Solutions for
+            <span>Real-World Needs</span>
+          </h2>
+
+          <p>
+            Explore some of the business application concepts we are
+            developing. Each solution is designed around practical
+            workflows, usability, and mobile-friendly access.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+
+          <!-- Hospital Management -->
+          <article class="app-card">
+            <div class="app-icon" aria-hidden="true">✚</div>
+
+            <h3>Hospital & Diagnostic Management</h3>
+
+            <p>
+              A centralized management concept for private hospitals
+              and diagnostic centres to organize administrative and
+              operational workflows.
+            </p>
+
+            <ul class="app-features">
+              <li>Patient and appointment management</li>
+              <li>Doctor and department organization</li>
+              <li>Diagnostic test and report workflows</li>
+              <li>Billing and administrative overview</li>
+            </ul>
+
+            <span class="status">Under Development</span>
+
+            <a
+              class="btn btn-outline"
+              href="https://wa.me/8801773079065?text=Hello%2C%20I%20am%20interested%20in%20the%20Hospital%20%26%20Diagnostic%20Management%20application."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire About This App →
+            </a>
+          </article>
+
+          <!-- University Portal -->
+          <article class="app-card">
+            <div class="app-icon" aria-hidden="true">🎓</div>
+
+            <h3>University Department Portal</h3>
+
+            <p>
+              A department-focused academic management concept for
+              organizing student information, academic activities,
+              and departmental communication.
+            </p>
+
+            <ul class="app-features">
+              <li>Honours and Master's student records</li>
+              <li>Academic notices and announcements</li>
+              <li>Course and semester organization</li>
+              <li>Faculty and administrative management</li>
+            </ul>
+
+            <span class="status">Under Development</span>
+
+            <a
+              class="btn btn-outline"
+              href="https://wa.me/8801773079065?text=Hello%2C%20I%20am%20interested%20in%20the%20University%20Department%20Portal."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire About This App →
+            </a>
+          </article>
+
+          <!-- Smart Shop -->
+          <article class="app-card">
+            <div class="app-icon" aria-hidden="true">🛍️</div>
+
+            <h3>Smart Shop Manager</h3>
+
+            <p>
+              A retail management concept for small and growing shops
+              that need a more organized way to manage products,
+              inventory, sales, and customers.
+            </p>
+
+            <ul class="app-features">
+              <li>Product and inventory management</li>
+              <li>Size, colour, and variant tracking</li>
+              <li>Sales and customer records</li>
+              <li>Business dashboard and reports</li>
+            </ul>
+
+            <span class="status">Under Development</span>
+
+            <a
+              class="btn btn-outline"
+              href="https://wa.me/8801773079065?text=Hello%2C%20I%20am%20interested%20in%20the%20Smart%20Shop%20Manager."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire About This App →
+            </a>
+          </article>
+
+          <!-- Online Store -->
+          <article class="app-card">
+            <div class="app-icon" aria-hidden="true">🌐</div>
+
+            <h3>Online Store & Ordering Platform</h3>
+
+            <p>
+              A digital storefront concept that helps businesses
+              showcase products, receive customer orders, and
+              organize order management.
+            </p>
+
+            <ul class="app-features">
+              <li>Mobile-friendly product catalogue</li>
+              <li>Shopping cart and order placement</li>
+              <li>Order and customer management</li>
+              <li>Store owner dashboard</li>
+            </ul>
+
+            <span class="status">Under Development</span>
+
+            <a
+              class="btn btn-outline"
+              href="https://wa.me/8801773079065?text=Hello%2C%20I%20am%20interested%20in%20the%20Online%20Store%20%26%20Ordering%20Platform."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enquire About This App →
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="approach-section" id="approach">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">How We Work</div>
+
+          <h2>
+            Built Around Your
+            <span>Business Workflow</span>
+          </h2>
+
+          <p>
+            Every business has different needs. Our approach focuses
+            on understanding your requirements before designing
+            a practical digital solution.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+
+          <div class="approach-card">
+            <div class="approach-number">01 / DISCOVER</div>
+
+            <h3>Understand Your Needs</h3>
+
+            <p>
+              We learn about your business, daily operations,
+              challenges, and the features you actually need.
+            </p>
+          </div>
+
+          <div class="approach-card">
+            <div class="approach-number">02 / DEVELOP</div>
+
+            <h3>Design Your Solution</h3>
+
+            <p>
+              We develop a suitable application concept with
+              practical features, clear navigation, and
+              mobile-friendly interfaces.
+            </p>
+          </div>
+
+          <div class="approach-card">
+            <div class="approach-number">03 / DELIVER</div>
+
+            <h3>Refine and Improve</h3>
+
+            <p>
+              We review the solution, refine its workflows,
+              and prepare it around the agreed project
+              requirements.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+
+        <div class="eyebrow">Let's Build Something Useful</div>
+
+        <h2>
+          Have an Idea for Your
+          <span>Business App?</span>
+        </h2>
+
+        <p>
+          Whether you need a shop management system, an academic
+          portal, a hospital management solution, or a custom
+          business application, let's discuss your requirements.
+        </p>
+
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/8801773079065"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contact Us on WhatsApp →
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div class="footer-brand">
+          AIMOTION <span>Studio HQ</span>
+        </div>
+
+        <div class="footer-info">
+          Chattogram, Bangladesh<br>
+          <a href="mailto:info@aimotionstudiohq.online">
+            info@aimotionstudiohq.online
+          </a><br>
+          <a
+            href="https://aimotionstudiohq.online"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            aimotionstudiohq.online
+          </a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © <span id="current-year">2026</span> AIMOTION Studio HQ.
+        All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
